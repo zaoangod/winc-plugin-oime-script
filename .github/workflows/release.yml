@@ -1,0 +1,122 @@
+name: Build and release Oime Script
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-arm64
+            runner: macos-15
+          - platform: macos-x64
+            runner: macos-15-intel
+          - platform: linux-arm64
+            runner: ubuntu-24.04-arm
+          - platform: linux-x64
+            runner: ubuntu-24.04
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy --no-self-update
+      - name: Build, test and verify archives
+        env:
+          RUSTUP_TOOLCHAIN: 1.100.1
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          if [ "$PLATFORM" = linux-x64 ]; then
+            make native offline universal
+          else
+            make native offline
+          fi
+          test -f "dist/oime-script-$PLATFORM.zip"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages-${{ matrix.platform }}
+          path: dist/*.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency: oime-script-release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: packages-*
+          merge-multiple: true
+          path: dist
+      - name: Verify tag, versions and archive contents
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo "::error::Tag the current main commit to publish."
+            exit 1
+          fi
+          python3 scripts/package.py release --tag "$GITHUB_REF_NAME"
+          (cd dist && sha256sum --check SHA256SUMS)
+      - name: Prepare Winc Registry manifest and registration
+        run: |
+          cp dist/registry/plugin.json plugins/oime-script/plugin.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add plugins/oime-script/plugin.json
+          git commit -m "更新 $GITHUB_REF_NAME 的 Winc 市场程序清单"
+          cat > dist/registry/oime.script.toml <<EOF
+          repository = "$GITHUB_REPOSITORY"
+          owner_id = $GITHUB_REPOSITORY_OWNER_ID
+          repository_id = $GITHUB_REPOSITORY_ID
+          path = "plugins/oime-script"
+          version = "${GITHUB_REF_NAME#v}"
+          commit = "$(git rev-parse HEAD)"
+
+          [[authors]]
+          name = "$GITHUB_REPOSITORY_OWNER"
+          github = "$GITHUB_REPOSITORY_OWNER"
+          EOF
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: registry-manifest
+          path: dist/registry/
+          if-no-files-found: error
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo >> dist/RELEASE_NOTES.md
+          echo "[构建记录]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)" >> dist/RELEASE_NOTES.md
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Oime Script for Winc $GITHUB_REF_NAME" \
+            --notes-file dist/RELEASE_NOTES.md
+      - name: Push the release manifest and record registration details
+        run: |
+          git push origin HEAD:refs/heads/main
+          {
+            echo '### Winc Registry'
+            echo 'plugins/oime.script.toml'
+            echo '~~~toml'
+            cat dist/registry/oime.script.toml
+            echo '~~~'
+            echo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } >> "$GITHUB_STEP_SUMMARY"

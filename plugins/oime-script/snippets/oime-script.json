@@ -1,0 +1,72 @@
+{
+  "Import module": {
+    "prefix": "import",
+    "body": "import ${1:list};$0"
+  },
+  "Import module with alias": {
+    "prefix": "importas",
+    "body": "import ${1:string} as ${2:text};$0"
+  },
+  "Function": {
+    "prefix": "fn",
+    "body": ["fn ${1:identity}(${2:value}) {", "\treturn ${3:$2};", "}$0"]
+  },
+  "Export value": {
+    "prefix": "export",
+    "body": "export ${1:threshold} = ${2:60};$0"
+  },
+  "Export function": {
+    "prefix": "exportfn",
+    "body": ["export fn ${1:identity}(${2:value}) {", "\treturn ${3:$2};", "}$0"]
+  },
+  "Arrow function": {
+    "prefix": "arrow",
+    "body": "${1:twice} = (${2:value}) => ${3:$2 * 2};$0"
+  },
+  "Arrow function returning a map": {
+    "prefix": "arrowmap",
+    "body": "${1:wrap} = (${2:value}) => ({${3:item}: $2});$0"
+  },
+  "If": {
+    "prefix": "if",
+    "body": ["if (${1:true}) {", "\t$0", "}"]
+  },
+  "If and else": {
+    "prefix": "ifelse",
+    "body": ["if (${1:true}) {", "\t${2:return true;}", "} else {", "\t${3:return false;}", "}$0"]
+  },
+  "For in": {
+    "prefix": "for",
+    "body": ["for (${1:item} in ${2:0..10}) {", "\t$0", "}"]
+  },
+  "For key and value": {
+    "prefix": "forpair",
+    "body": ["for (${1:index}, ${2:value} in ${3:[10, 20]}) {", "\t$0", "}"]
+  },
+  "While": {
+    "prefix": "while",
+    "body": ["while (${1:true}) {", "\t${2:break;}", "}$0"]
+  },
+  "Assert": {
+    "prefix": "assert",
+    "body": "assert(${1:true}, '${2:condition failed}');$0"
+  },
+  "Return": {
+    "prefix": "return",
+    "body": "return ${1:null};$0"
+  },
+  "Return pipeline result": {
+    "prefix": "pipe",
+    "body": "return ${1:[1, 2, 3]} |> ${2:length}(\\$);$0"
+  },
+  "Filter and count": {
+    "prefix": "filtercount",
+    "body": [
+      "import list;",
+      "",
+      "return ${1:[85, 52, 60]}",
+      "\t|> list.filter(\\$, (${2:score}) => $2 >= ${3:60})",
+      "\t|> length(\\$);$0"
+    ]
+  }
+}

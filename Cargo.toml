@@ -1,0 +1,17 @@
+[package]
+name = "winc-oime-script"
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+license = "MIT"
+
+[[bin]]
+name = "oime-script"
+path = "src/main.rs"
+
+[dependencies]
+oime-script = "0.0.1"
+
+[profile.release]
+strip = true

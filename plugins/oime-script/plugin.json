@@ -1,0 +1,468 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "code",
+  "id": "oime.script",
+  "name": "Oime Script",
+  "description": "%description%",
+  "version": "0.0.1",
+  "winc": ">=0.4.0",
+  "license": "MIT",
+  "categories": [
+    "languages",
+    "snippets",
+    "formatters"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "permissions": [
+    {
+      "kind": "process",
+      "command": "${plugin:dir}/.winc-bin/oime-script",
+      "args": [
+        "check"
+      ]
+    },
+    {
+      "kind": "process",
+      "command": "${plugin:dir}/.winc-bin/oime-script",
+      "args": [
+        "run"
+      ]
+    },
+    {
+      "kind": "file",
+      "scope": "workspace"
+    },
+    {
+      "kind": "process",
+      "command": "${plugin:dir}/.winc-bin/oime-script",
+      "args": [
+        "winc"
+      ]
+    }
+  ],
+  "problemPatterns": {
+    "script": {
+      "regexp": "^(.+):([0-9]+):([0-9]+): (.+)$",
+      "file": 1,
+      "line": 2,
+      "column": 3,
+      "message": 4
+    }
+  },
+  "main": {
+    "command": "${plugin:dir}/.winc-bin/oime-script winc",
+    "files": [
+      "examples/format.ime"
+    ],
+    "documents": [
+      "oime-script"
+    ],
+    "formatting": {
+      "languages": [
+        "oime-script"
+      ]
+    },
+    "binaries": {
+      "macos-arm64": {
+        "url": "https://github.com/zaoangod/winc-plugin-oime-script/releases/download/v0.0.1/oime-script-macos-arm64.zip",
+        "sha256": "f84f97adaaba38516f6323f6848178222dee0fe57b4e399e885746a4f7268907",
+        "size": 456012
+      },
+      "macos-x64": {
+        "url": "https://github.com/zaoangod/winc-plugin-oime-script/releases/download/v0.0.1/oime-script-macos-x64.zip",
+        "sha256": "55f5273d58a4fa033bcf0283cbb85615f772afd2e6d2caace193869cb846da53",
+        "size": 486524
+      },
+      "linux-arm64": {
+        "url": "https://github.com/zaoangod/winc-plugin-oime-script/releases/download/v0.0.1/oime-script-linux-arm64.zip",
+        "sha256": "73a53595b6033898099c0840c6a9949e0e911ab3affa914135f0c879a57f6249",
+        "size": 468835
+      },
+      "linux-x64": {
+        "url": "https://github.com/zaoangod/winc-plugin-oime-script/releases/download/v0.0.1/oime-script-linux-x64.zip",
+        "sha256": "649a99018dfbbdd37022ff71d8e196cd9befc7c803843228c1b789771055de6c",
+        "size": 498508
+      }
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "oime-script",
+        "name": "Oime Script",
+        "extensions": [
+          "ime"
+        ],
+        "grammar": "syntax/oime-script.syntax",
+        "lineComments": [
+          "#"
+        ],
+        "singleQuotes": true,
+        "indentAfter": [
+          "{",
+          "(",
+          "["
+        ],
+        "indentUnit": "    ",
+        "editor": {
+          "tabWidth": 4,
+          "insertSpaces": true
+        },
+        "folding": {
+          "imports": "^\\s*import\\s+"
+        }
+      }
+    ],
+    "fileIcons": [
+      {
+        "extensions": [
+          "ime"
+        ],
+        "icon": "icons/ime.svg"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "oime-script",
+        "path": "snippets/oime-script.json"
+      }
+    ],
+    "settings": [
+      {
+        "key": "checkOnSave",
+        "title": "%checkOnSave%",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "indentStyle",
+        "title": "%format.indentStyle%",
+        "description": "%format.indentStyle.description%",
+        "type": "choice",
+        "default": "editor",
+        "options": [
+          "editor",
+          "spaces",
+          "tabs"
+        ],
+        "optionLabels": [
+          "%format.indentStyle.editor%",
+          "%format.indentStyle.spaces%",
+          "%format.indentStyle.tabs%"
+        ]
+      },
+      {
+        "key": "indentSize",
+        "title": "%format.indentSize%",
+        "description": "%format.indentSize.description%",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 16,
+        "integer": true
+      },
+      {
+        "key": "spaceAroundEquals",
+        "title": "%format.spaceAroundEquals%",
+        "description": "%format.spaceAroundEquals.description%",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "alignMapColons",
+        "title": "%format.alignMapColons%",
+        "description": "%format.alignMapColons.description%",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "alignEquals",
+        "title": "%format.alignEquals%",
+        "description": "%format.alignEquals.description%",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "spaceAfterColon",
+        "title": "%format.spaceAfterColon%",
+        "description": "%format.spaceAfterColon.description%",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "spaceAroundOperators",
+        "title": "%format.spaceAroundOperators%",
+        "description": "%format.spaceAroundOperators.description%",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "spaceInsideObjects",
+        "title": "%format.spaceInsideObjects%",
+        "description": "%format.spaceInsideObjects.description%",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "spaceInsideArrays",
+        "title": "%format.spaceInsideArrays%",
+        "description": "%format.spaceInsideArrays.description%",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "spaceBeforeComma",
+        "title": "%format.spaceBeforeComma%",
+        "description": "%format.spaceBeforeComma.description%",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "spaceAfterComma",
+        "title": "%format.spaceAfterComma%",
+        "description": "%format.spaceAfterComma.description%",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "spaceInsideEmptyObjects",
+        "title": "%format.spaceInsideEmptyObjects%",
+        "description": "%format.spaceInsideEmptyObjects.description%",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "spaceInsideEmptyArrays",
+        "title": "%format.spaceInsideEmptyArrays%",
+        "description": "%format.spaceInsideEmptyArrays.description%",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "spaceBeforeComment",
+        "title": "%format.spaceBeforeComment%",
+        "description": "%format.spaceBeforeComment.description%",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "spaceAfterCommentMarker",
+        "title": "%format.spaceAfterCommentMarker%",
+        "description": "%format.spaceAfterCommentMarker.description%",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "alignArrayObjectFields",
+        "title": "%format.alignArrayObjectFields%",
+        "description": "%format.alignArrayObjectFields.description%",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "alignAcrossComments",
+        "title": "%format.alignAcrossComments%",
+        "description": "%format.alignAcrossComments.description%",
+        "type": "boolean",
+        "default": true,
+        "when": {
+          "settings": {
+            "alignArrayObjectFields": true
+          }
+        }
+      },
+      {
+        "key": "preserveTrailingCommas",
+        "title": "%format.preserveTrailingCommas%",
+        "description": "%format.preserveTrailingCommas.description%",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "addArrayTrailingComma",
+        "title": "%format.addArrayTrailingComma%",
+        "description": "%format.addArrayTrailingComma.description%",
+        "type": "boolean",
+        "default": true,
+        "when": {
+          "settings": {
+            "preserveTrailingCommas": false
+          }
+        }
+      },
+      {
+        "key": "addObjectTrailingComma",
+        "title": "%format.addObjectTrailingComma%",
+        "description": "%format.addObjectTrailingComma.description%",
+        "type": "boolean",
+        "default": true,
+        "when": {
+          "settings": {
+            "preserveTrailingCommas": false
+          }
+        }
+      },
+      {
+        "key": "wrapObjects",
+        "title": "%format.wrapObjects%",
+        "description": "%format.wrapObjects.description%",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "wrapArrays",
+        "title": "%format.wrapArrays%",
+        "description": "%format.wrapArrays.description%",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "alignComments",
+        "title": "%format.alignComments%",
+        "description": "%format.alignComments.description%",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "maxBlankLines",
+        "title": "%format.maxBlankLines%",
+        "description": "%format.maxBlankLines.description%",
+        "type": "number",
+        "default": -1,
+        "min": -1,
+        "max": 100,
+        "integer": true
+      },
+      {
+        "key": "arrayTrailingComma",
+        "title": "%format.arrayTrailingComma%",
+        "description": "%format.arrayTrailingComma.description%",
+        "type": "choice",
+        "default": "multiline",
+        "options": [
+          "preserve",
+          "always",
+          "multiline",
+          "never"
+        ],
+        "optionLabels": [
+          "%format.trailingComma.preserve%",
+          "%format.trailingComma.always%",
+          "%format.trailingComma.multiline%",
+          "%format.trailingComma.never%"
+        ],
+        "when": {
+          "settings": {
+            "preserveTrailingCommas": false,
+            "addArrayTrailingComma": true
+          }
+        }
+      },
+      {
+        "key": "objectTrailingComma",
+        "title": "%format.objectTrailingComma%",
+        "description": "%format.objectTrailingComma.description%",
+        "type": "choice",
+        "default": "multiline",
+        "options": [
+          "preserve",
+          "always",
+          "multiline",
+          "never"
+        ],
+        "optionLabels": [
+          "%format.trailingComma.preserve%",
+          "%format.trailingComma.always%",
+          "%format.trailingComma.multiline%",
+          "%format.trailingComma.never%"
+        ],
+        "when": {
+          "settings": {
+            "preserveTrailingCommas": false,
+            "addObjectTrailingComma": true
+          }
+        }
+      }
+    ],
+    "commands": [
+      {
+        "id": "check-file",
+        "title": "%check%",
+        "when": {
+          "extensions": [
+            "ime"
+          ]
+        },
+        "command": "${plugin:dir}/.winc-bin/oime-script",
+        "args": [
+          "check",
+          "${file:path}"
+        ],
+        "env": {
+          "OIME_SCRIPT_COLUMN_UNIT": "byte"
+        },
+        "shell": false,
+        "save": "file",
+        "in": "background",
+        "problemPattern": "script",
+        "runOnSave": {
+          "extensions": [
+            "ime"
+          ],
+          "settings": {
+            "checkOnSave": true
+          }
+        }
+      },
+      {
+        "id": "run-file",
+        "title": "%run%",
+        "when": {
+          "extensions": [
+            "ime"
+          ]
+        },
+        "command": "${plugin:dir}/.winc-bin/oime-script",
+        "args": [
+          "run",
+          "${file:path}"
+        ],
+        "env": {
+          "OIME_SCRIPT_COLUMN_UNIT": "byte"
+        },
+        "shell": false,
+        "save": "file",
+        "in": "terminal",
+        "problemPattern": "script"
+      }
+    ],
+    "buttons": [
+      {
+        "command": "check-file",
+        "where": "toolbar",
+        "title": "%check%",
+        "icon": "winc:check",
+        "when": {
+          "extensions": [
+            "ime"
+          ]
+        }
+      },
+      {
+        "command": "run-file",
+        "where": "toolbar",
+        "title": "%run%",
+        "icon": "winc:run",
+        "when": {
+          "extensions": [
+            "ime"
+          ]
+        }
+      }
+    ]
+  }
+}
