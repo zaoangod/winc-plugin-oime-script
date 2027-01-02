@@ -68,24 +68,24 @@
     },
     "binaries": {
       "macos-arm64": {
-        "url": "https://github.com/zaoangod/winc-plugin-oime-script/releases/download/v0.0.2/oime-script-macos-arm64.zip",
-        "sha256": "56ccac1d975b05f46f9a834b025136cbf1950e3156c7b1e3add4529f92ff60e5",
-        "size": 456148
+        "url": "https://github.com/zaoangod/winc-plugin-oime-script/releases/download/v0.0.3/oime-script-macos-arm64.zip",
+        "sha256": "8cc8754eedbc028ca35e9eea46ba3de013654a07d19ab94b3ff53cf21950f58f",
+        "size": 455622
       },
       "macos-x64": {
-        "url": "https://github.com/zaoangod/winc-plugin-oime-script/releases/download/v0.0.2/oime-script-macos-x64.zip",
-        "sha256": "dfa0a83e0f8cf4a9d3cf3cdd13ee71b3181096a8f992c551da141a27ae7fa927",
-        "size": 485431
+        "url": "https://github.com/zaoangod/winc-plugin-oime-script/releases/download/v0.0.3/oime-script-macos-x64.zip",
+        "sha256": "439adf61a949f6130baee877db6937b999f05f247a56fa06b173071e9de8ea6c",
+        "size": 484274
       },
       "linux-arm64": {
-        "url": "https://github.com/zaoangod/winc-plugin-oime-script/releases/download/v0.0.2/oime-script-linux-arm64.zip",
-        "sha256": "27daacd2a12e38c7ca573c19dc15ca1f5a19b3ea5605f92dce943164907a333f",
-        "size": 468341
+        "url": "https://github.com/zaoangod/winc-plugin-oime-script/releases/download/v0.0.3/oime-script-linux-arm64.zip",
+        "sha256": "cb70e1de349881066eaa4e9fbf6c702e1bbe55137c0b497846f406ce8a526c69",
+        "size": 467655
       },
       "linux-x64": {
-        "url": "https://github.com/zaoangod/winc-plugin-oime-script/releases/download/v0.0.2/oime-script-linux-x64.zip",
-        "sha256": "c723b70ebc393b7b41578efc68e7e8dce2ed36fcf71ec9a3af02739b3eff4713",
-        "size": 498975
+        "url": "https://github.com/zaoangod/winc-plugin-oime-script/releases/download/v0.0.3/oime-script-linux-x64.zip",
+        "sha256": "416ab634b2fd25d0eb1d2a1fa50c0e731075550048fb4981538bce64bc56c328",
+        "size": 498033
       }
     }
   },
