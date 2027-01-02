@@ -4,13 +4,13 @@ version = 4
 
 [[package]]
 name = "oime-script"
-version = "0.0.1"
+version = "0.0.1-alpha.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3944f65dcdee06888dae205237c21a0049bf06ef2ae7e7020d44725ecea67b55"
+checksum = "cec4c333079aab1edd6786fffe7c902bb244249a4d1a9588f5ae71325a2ed929"
 
 [[package]]
 name = "winc-oime-script"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "oime-script",
 ]

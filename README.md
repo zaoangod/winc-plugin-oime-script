@@ -1,6 +1,6 @@
 # Oime Script for Winc
 
-为 Winc 0.4.0 及以上版本提供 `.ime` 语法高亮、16 个代码片段、[文档和选区格式化](plugins/oime-script/README.md#格式化设置)、检查和运行命令。插件 ID 为 `oime.script`，支持 macOS 和 Linux 的 ARM64、x64 架构。
+为 Winc 0.4.0 及以上版本提供 `.ime` 语法高亮、17 个代码片段、[文档和选区格式化](plugins/oime-script/README.md#格式化设置)、检查和运行命令。插件 ID 为 `oime.script`，支持 macOS 和 Linux 的 ARM64、x64 架构。
 
 [安装与使用](plugins/oime-script/README.md) · [更新日志](CHANGELOG.md) · [下载最新版本](https://github.com/zaoangod/winc-plugin-oime-script/releases/latest) · [插件清单](plugins/oime-script/plugin.json) · [示例脚本](plugins/oime-script/examples/format.ime) · [MIT 许可证](LICENSE)
 
@@ -8,7 +8,7 @@
 
 使用 Rust 1.100+（含 rustfmt 和 Clippy）、Make 和 Python 3.11+ 标准库。校验、打包和安装本机插件还需 Winc 0.4.0+。macOS 默认查找 `/Applications/winc.app/Contents/MacOS/winc`，也可指定 `WINC=/path/to/winc`。
 
-本地和 GitHub Actions 均使用 crates.io 发布的 [oime-script 0.0.1](https://crates.io/crates/oime-script/0.0.1)，由 `Cargo.lock` 锁定版本和校验和。首次构建时 Cargo 会下载引擎，也可以先运行 `cargo fetch --locked` 填充缓存。在仓库根目录执行以下命令。
+本地和 GitHub Actions 均使用 crates.io 发布的 [oime-script 0.0.1-alpha.0](https://crates.io/crates/oime-script/0.0.1-alpha.0)，由 `Cargo.lock` 锁定版本和校验和。首次构建时 Cargo 会下载引擎，也可以先运行 `cargo fetch --locked` 填充缓存。在仓库根目录执行以下命令。
 
 ```sh
 make pack

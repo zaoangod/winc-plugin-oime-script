@@ -51,6 +51,32 @@ return {林: 85, 陈: 52}
 }
 
 #[test]
+fn reject_coalescing_assignment_to_fields_and_indices() {
+    for target in ["user.name", "items[0]"] {
+        let source = format!("\n  {target} ??= 1;");
+        with_script("赋值目标", source.as_bytes(), |path| {
+            let check = invoke("check", path);
+            assert_eq!(check.status.code(), Some(1));
+            let error = String::from_utf8(check.stderr).unwrap();
+            assert!(error.starts_with(&format!("{}:2:3: ", path.display())));
+            assert!(error.contains("??="));
+        });
+    }
+}
+
+#[test]
+fn report_read_only_builtin_at_runtime() {
+    with_script("只读全局函数", b"length = 1;", |path| {
+        assert!(invoke("check", path).status.success());
+        let run = invoke("run", path);
+        assert_eq!(run.status.code(), Some(1));
+        assert!(
+            String::from_utf8_lossy(&run.stderr).contains("read-only global variable 'length'")
+        );
+    });
+}
+
+#[test]
 fn resolve_unknown_module_only_on_run() {
     with_script("未知模块", b"import missing_module;", |path| {
         assert!(invoke("check", path).status.success());

@@ -32,8 +32,8 @@ struct Group {
     target: usize,
 }
 impl Group {
-    fn add(&mut self, row: usize, index: usize, text: &str, tab: usize) {
-        let width = column(&text[..index], tab, 0);
+    fn add(&mut self, row: usize, index: usize, prefix: &str, tab: usize) {
+        let width = column(prefix, tab, 0);
         self.target = self.target.max(width);
         self.entries.push((row, index, width));
     }
@@ -64,13 +64,16 @@ fn assignments(lines: &mut [Line], style: &Style) {
         let mark = match line.parent {
             Some(Role::Map) if style.align_colons => iter.next().filter(|t| t.text == ":"),
             Some(Role::Block) | None if style.align_equals => iter
-                .find(|t| t.depth == 0 && matches!(t.text, "=" | ";" | "{"))
-                .filter(|t| t.text == "="),
+                .find(|t| {
+                    t.depth == 0 && (t.role == Role::Assignment || matches!(t.text, ";" | "{"))
+                })
+                .filter(|t| t.role == Role::Assignment),
             _ => None,
         };
         drop(iter);
         if let Some(token) = mark {
-            groups[level].add(row, token.start, &line.text, style.tab)
+            // 按末尾的等号或冒号对齐，空格只能插在整个运算符之前。
+            groups[level].add(row, token.start, &line.text[..token.end - 1], style.tab)
         } else if !matches!(first, Some("}" | "]" | ")")) {
             groups[level].flush(lines);
         }
@@ -95,7 +98,7 @@ fn comments(lines: &mut [Line], tab: usize) {
             group.flush(lines)
         }
         if let Some(index) = index {
-            group.add(row, index, &lines[row].text, tab)
+            group.add(row, index, &lines[row].text[..index], tab)
         }
     }
     group.flush(lines);

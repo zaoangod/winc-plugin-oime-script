@@ -61,6 +61,35 @@ return total
 }
 
 #[test]
+fn separate_coalescing_assignment_from_expression_spacing() {
+    let source = "值=null;\n值??=null??-2;\n值??=1/0;\nreturn 值;";
+    let formatted = render(source, "{}", "{}");
+    assert_eq!(
+        formatted,
+        "值 = null;\n值 ??= null ?? -2;\n值 ??= 1 / 0;\nreturn 值;"
+    );
+    assert_eq!(Engine::new().eval(&formatted).unwrap().to_string(), "-2");
+    assert_eq!(
+        render(source, r#"{"spaceAroundEquals":false}"#, "{}"),
+        "值=null;\n值??=null ?? -2;\n值??=1 / 0;\nreturn 值;"
+    );
+    assert_eq!(
+        render(source, r#"{"spaceAroundOperators":false}"#, "{}"),
+        "值 = null;\n值 ??= null??-2;\n值 ??= 1/0;\nreturn 值;"
+    );
+}
+
+#[test]
+fn align_compound_assignments_only_inside_the_selection() {
+    let source = "a=null;\n阈值=null;\na??=60;\na+=1;\nreturn a;";
+    let range = r#"{"range":{"start":{"line":2,"column":1},"end":{"line":5,"column":1}}}"#;
+    assert_eq!(
+        render(source, r#"{"alignEquals":true}"#, range),
+        "a=null;\n阈值 = null;\na  ??= 60;\na   += 1;\nreturn a;"
+    );
+}
+
+#[test]
 fn keep_field_access_separate_from_numeric_literals() {
     assert_eq!(
         render("return [1  .x,2.5 . y,1..3];", "{}", "{}"),

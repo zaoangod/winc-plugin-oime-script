@@ -1,6 +1,6 @@
 # Oime Script for Winc
 
-在 Winc 0.4.0 及以上版本中编辑 `.ime` 脚本。插件提供语法高亮、`#` 行注释、四空格缩进、连续导入折叠和 16 个代码片段。文档与选区格式化、检查和运行使用同一个 `oime-script` 命令行工具。
+在 Winc 0.4.0 及以上版本中编辑 `.ime` 脚本。插件提供语法高亮、`#` 行注释、四空格缩进、连续导入折叠和 17 个代码片段。文档与选区格式化、检查和运行使用同一个 `oime-script` 命令行工具。
 
 **兼容性**　macOS / Linux（ARM64、x64） · 插件 ID `oime.script` · [更新日志](https://github.com/zaoangod/winc-plugin-oime-script/blob/main/CHANGELOG.md) · [MIT 许可证](LICENSE)
 
@@ -37,11 +37,14 @@ return [85, 52, 60]
 | 用途 | 片段前缀 |
 | --- | --- |
 | 导入模块 | `import`、`importas` |
+| 为空值的变量设置默认值 | `coalesce` |
 | 导出值、定义和导出函数 | `export`、`fn`、`exportfn`、`arrow`、`arrowmap` |
 | 控制流 | `if`、`ifelse`、`for`、`forpair`、`while`、`return` |
 | 断言和管道 | `assert`、`pipe`、`filtercount` |
 
 `export` 在顶层插入 `export threshold = 60;`。已有变量可直接写 `export threshold;`。`forpair` 插入双变量循环，遍历列表时得到下标和值，遍历映射时得到键和值。`arrowmap` 用圆括号包住返回的映射，例如 `wrap = (value) => ({item: value});`。直接写在 `=>` 后的花括号表示代码块。
+
+`coalesce` 先用 `threshold = null;` 初始化变量，再用 `threshold ??= 60;` 设置默认值。只有变量值为 `null` 时才会计算右侧表达式并赋值。`false`、`0` 和空字符串都会保留。`??=` 左侧只能是已初始化的可写变量，不能写字段或下标。
 
 ## 格式化设置
 
@@ -60,7 +63,9 @@ rows = [
   {name: '林',   score: 85},
   {name: '小王', score: 56},
 ];
-return rows[0].score >= 60 ? '通过' : '未通过';
+threshold = null;
+threshold ??= 60;
+return rows[0].score >= threshold ? '通过' : '未通过';
 ```
 
 ### 缩进与空格
@@ -68,7 +73,7 @@ return rows[0].score >= 60 ? '通过' : '未通过';
 | 设置 | 默认值 | 作用 |
 | --- | --- | --- |
 | 格式化缩进、空格缩进宽度 | 跟随编辑器、`0` | 可固定为空格或制表符。`1` 到 `16` 指定每级空格数，制表符忽略宽度 |
-| 等号两侧空格、运算符两侧空格 | 开启 | 分别控制赋值与其他运算符。保留 `-x`、`!x`、`1..=3`、`x[i]` 和 `x.key` 的紧凑写法 |
+| 等号两侧空格、运算符两侧空格 | 开启 | 前者控制 `=`、`+=`、`??=` 等赋值运算符，后者控制 `??`、`+` 等运算符。保留 `-x`、`!x`、`1..=3`、`x[i]` 和 `x.key` 的紧凑写法 |
 | 映射冒号后空格 | 开启 | 控制 `{key: value}` 中的间距，不影响条件表达式 |
 | 逗号前空格、逗号后空格 | 关闭、开启 | 控制同一行的元素、字段和函数参数间距 |
 | 映射和列表括号内空格 | 关闭 | 非空映射、非空列表、空映射、空列表分别设置，代码块和下标独立处理 |
@@ -100,9 +105,9 @@ return rows[0].score >= 60 ? '通过' : '未通过';
 
 ## 执行范围
 
-格式化、检查和运行使用 [oime-script 0.0.1](https://crates.io/crates/oime-script/0.0.1) 的[语法](https://docs.rs/crate/oime-script/0.0.1/source/docs/syntax.md)和[标准库](https://docs.rs/crate/oime-script/0.0.1/source/docs/standard/README.md)。源码使用 UTF-8，默认上限为 256 KiB。
+格式化、检查和运行使用 [oime-script 0.0.1-alpha.0](https://crates.io/crates/oime-script/0.0.1-alpha.0) 的[语法](https://docs.rs/crate/oime-script/0.0.1-alpha.0/source/docs/syntax.md)和[标准库](https://docs.rs/crate/oime-script/0.0.1-alpha.0/source/docs/standard/README.md)。源码使用 UTF-8，默认上限为 256 KiB。
 
-- `length`、`to_string`、`type`、`assert` 可直接调用。
+- `length`、`to_string`、`type`、`assert` 是只读全局函数，可直接调用。给这些名称赋值会在运行时报错。函数形参可以与它们同名。
 - `list`、`map`、`math`、`string` 需在脚本开头用 `import` 导入，可用 `as` 指定别名。
 - 检查只编译源码，模块查找和全局名称解析在运行时进行。
 

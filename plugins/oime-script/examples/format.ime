@@ -1,2 +1,4 @@
 rows=[{name:'林',score:85},{name:'小王',score:56}];
-return rows[0].score>=60?'通过':'未通过';
+threshold=null;
+threshold??=60;
+return rows[0].score>=threshold?'通过':'未通过';

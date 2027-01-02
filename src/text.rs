@@ -63,6 +63,7 @@ pub fn replace(text: &mut String, edit: &Json) -> Result<(), &'static str> {
 pub enum Role {
     Plain,
     Prefix,
+    Assignment,
     Operator,
     FieldColon,
     Block,
@@ -112,7 +113,7 @@ fn scan(input: &str) -> usize {
             .iter()
             .take_while(|&&c| c.is_ascii_alphanumeric() || c == b'_' || c >= 128)
             .count(),
-        _ if input.starts_with("..=") => 3,
+        _ if matches!(input.get(..3), Some("..=" | "??=")) => 3,
         _ if matches!(
             input.get(..2),
             Some(
@@ -167,6 +168,7 @@ pub fn tokens(input: &str) -> impl Iterator<Item = Token<'_>> {
             ":" if stack.last() == Some(&Map) && matches!(prior, "{" | ",") => FieldColon,
             "!" => Prefix,
             "-" if !operand_end(prev) => Prefix,
+            "=" | "+=" | "-=" | "*=" | "/=" | "%=" | "??=" => Assignment,
             "+" | "-" | "*" | "/" | "%" | "==" | "!=" | "<" | "<=" | ">" | ">=" | "&&" | "||"
             | "in" | "??" | "=>" | "|>" | "?" | ":" => Operator,
             _ => Plain,

@@ -1,6 +1,6 @@
 [package]
 name = "winc-oime-script"
-version = "0.0.1"
+version = "0.0.2"
 edition = "2024"
 rust-version = "1.100"
 publish = false
@@ -11,7 +11,7 @@ name = "oime-script"
 path = "src/main.rs"
 
 [dependencies]
-oime-script = "0.0.1"
+oime-script = "0.0.1-alpha.0"
 
 [profile.release]
 strip = true

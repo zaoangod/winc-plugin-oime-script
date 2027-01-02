@@ -145,8 +145,7 @@ impl Style {
             (",", _) => self.after_comma,
             (";", _) => true,
             ("in", _) | (_, "in") | ("return", _) => true,
-            ("=" | "+=" | "-=" | "*=" | "/=" | "%=", _)
-            | (_, "=" | "+=" | "-=" | "*=" | "/=" | "%=") => self.equals,
+            _ if a.role == Role::Assignment || b.role == Role::Assignment => self.equals,
             (".." | "..=", _) | (_, ".." | "..=") => false,
             _ if a.role == Role::FieldColon => self.after_colon,
             _ if b.role == Role::FieldColon || a.role == Role::Prefix => false,
