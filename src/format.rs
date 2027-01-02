@@ -9,8 +9,10 @@ use crate::{
 use oime_script::Engine;
 use std::ops::Range;
 
-fn comment_body(text: &str) -> Option<&str> {
-    text.strip_prefix('#').map(str::trim_start)
+fn comment_parts(text: &str) -> Option<(&str, &str)> {
+    let rest = text.trim_start_matches('#');
+    let prefix = &text[..text.len() - rest.len()];
+    (!prefix.is_empty()).then(|| (prefix, rest.trim_start()))
 }
 
 fn line_text<'a>(
@@ -42,9 +44,9 @@ fn line_text<'a>(
         if style.space_after_comment_marker
             && start >= span.start
             && token.end - base <= span.end
-            && let Some(body) = comment_body(token.text)
+            && let Some((prefix, body)) = comment_parts(token.text)
         {
-            out.push('#');
+            out.push_str(prefix);
             if !body.is_empty() {
                 out.push(' ');
                 out.push_str(body);
@@ -135,7 +137,7 @@ pub fn format(source: &str, params: &Json, settings: &Json) -> Result<Vec<Json>,
     let mut result = source.to_owned();
     result.replace_range(span.clone(), &text);
     check(&result)?;
-    // 允许调整尾逗号和已启用的注释前导间距，仍逐字核对注释正文和字符串。
+    // 允许调整尾逗号和已启用的注释间距，仍逐字核对注释前缀、正文和字符串。
     if !content(source, &style).eq(content(&result, &style)) {
         return Err("Formatting changed script content".into());
     }
@@ -148,14 +150,14 @@ pub fn format(source: &str, params: &Json, settings: &Json) -> Result<Vec<Json>,
     ])
 }
 
-fn content<'a>(source: &'a str, style: &Style) -> impl Iterator<Item = (bool, &'a str)> {
+fn content<'a>(source: &'a str, style: &Style) -> impl Iterator<Item = (&'a str, &'a str)> {
     tokens(source).filter(|t| t.text != ",").map(|t| {
         if style.space_after_comment_marker
-            && let Some(body) = comment_body(t.text)
+            && let Some(parts) = comment_parts(t.text)
         {
-            (true, body)
+            parts
         } else {
-            (false, t.text)
+            ("", t.text)
         }
     })
 }

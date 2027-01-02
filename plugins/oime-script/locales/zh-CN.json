@@ -28,7 +28,7 @@
   "format.spaceBeforeComment": "行尾注释前留空格",
   "format.spaceBeforeComment.description": "在代码与行尾的 # 之间留一个空格。对齐行尾注释时可能补入更多空格。",
   "format.spaceAfterCommentMarker": "注释符号后留一个空格",
-  "format.spaceAfterCommentMarker.description": "将 # 与注释正文之间的间距统一为一个空格，例如「# 测试注释」。关闭时保留原有间距。",
+  "format.spaceAfterCommentMarker.description": "在连续的 # 与正文之间留一个空格，例如「## 测试注释」。纯 # 分隔线保持不变。关闭时保留原有间距。",
   "format.alignEquals": "对齐连续赋值的等号",
   "format.alignEquals.description": "在顶层或同一代码块内对齐连续赋值的等号，包括 +=、??= 等复合赋值。",
   "format.alignComments": "对齐行尾注释",

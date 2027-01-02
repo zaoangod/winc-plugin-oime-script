@@ -165,6 +165,31 @@ fn normalize_only_the_gap_after_a_comment_marker() {
 }
 
 #[test]
+fn keep_consecutive_comment_markers_and_separators_intact() {
+    let settings = r#"{"spaceAfterCommentMarker":true}"#;
+    let source = "##这是测试\n## 这是测试\n###\t  这是  测试 #原文\n########\n##\n# # 分开的标记";
+    assert_eq!(render(source, "{}", "{}"), source);
+    assert_eq!(
+        render(source, settings, "{}"),
+        "## 这是测试\n## 这是测试\n### 这是  测试 #原文\n########\n##\n# # 分开的标记"
+    );
+    assert_eq!(
+        render("return '##原文';##   说明", settings, "{}"),
+        "return '##原文'; ## 说明"
+    );
+}
+
+#[test]
+fn normalize_repeated_markers_only_for_fully_selected_comments() {
+    let source = "##甲\n###乙\n##丙";
+    let range = r#"{"range":{"start":{"line":1,"column":2},"end":{"line":3,"column":3}}}"#;
+    assert_eq!(
+        render(source, r#"{"spaceAfterCommentMarker":true}"#, range),
+        "##甲\n### 乙\n##丙"
+    );
+}
+
+#[test]
 fn comment_body_spacing_is_independent_of_alignment_and_code_spacing() {
     let source = "x=1;#甲\nlong=2;#   乙";
     assert_eq!(

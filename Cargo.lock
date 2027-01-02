@@ -10,7 +10,7 @@ checksum = "cec4c333079aab1edd6786fffe7c902bb244249a4d1a9588f5ae71325a2ed929"
 
 [[package]]
 name = "winc-oime-script"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "oime-script",
 ]
